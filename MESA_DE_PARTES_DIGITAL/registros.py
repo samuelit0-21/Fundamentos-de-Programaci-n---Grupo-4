@@ -151,9 +151,6 @@ def registrar_expediente():
     # Generar código único
     codigo = generar_codigo_unico()
 
-    # Registrar fecha de ingreso
-    fecha_ingreso_formateada = datetime.now().strftime("%d/%m/%Y")
-
     # Obtener la fecha actual del registro
     fecha_ingreso = datetime.now().isoformat()
 
@@ -165,7 +162,7 @@ def registrar_expediente():
         "categoria": categoria,
         "asunto": asunto,
         "estado": "Pendiente",
-        "fecha_ingreso": fecha_ingreso_formateada
+        "fecha_ingreso": fecha_ingreso
     }
 
     # Almacenar el expediente
@@ -178,6 +175,5 @@ def registrar_expediente():
     print(f"Código generado: {codigo}")
     print(f"Categoría: {categoria}")
     print(f"Asunto: {asunto}")
-    print(f"Fecha de ingreso: {fecha_ingreso_formateada}")
     print("Estado inicial: Pendiente")
     print(f"Fecha de ingreso: {fecha_ingreso}")
