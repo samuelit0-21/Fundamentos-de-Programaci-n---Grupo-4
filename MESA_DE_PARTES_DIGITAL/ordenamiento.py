@@ -42,6 +42,7 @@ def ordenar_expedientes_por_fecha(expedientes):
         print("Asunto:", expediente["asunto"])
         print("Estado:", expediente["estado"])
         print("Fecha de ingreso:", expediente["fecha_ingreso"])
+        print("hora de ingreso:", expediente["hora_ingreso"])
 
     return expedientes_ordenados
 
