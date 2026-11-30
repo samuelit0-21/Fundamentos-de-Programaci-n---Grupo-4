@@ -153,8 +153,9 @@ def registrar_expediente():
 
     
     # Obtener la fecha actual del registro
-    fecha_ingreso = datetime.now().isoformat()
-
+    fecha_ingreso = datetime.now().strftime("%d/%m/%Y")
+    hora_ingreso = datetime.now().strftime("%H:%M:%S")
+    
     # Crear el nuevo expediente
     nuevo_expediente = {
         "codigo": codigo,
@@ -164,6 +165,7 @@ def registrar_expediente():
         "asunto": asunto,
         "estado": "Pendiente",
         "fecha_ingreso": fecha_ingreso
+        "hora_ingreso": hora_ingreso
     }
 
     # Almacenar el expediente
