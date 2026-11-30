@@ -180,3 +180,4 @@ def registrar_expediente():
     print(f"Asunto: {asunto}")
     print("Estado inicial: Pendiente")
     print(f"Fecha de ingreso: {fecha_ingreso}")
+    print(f"Hora de ingreso: {hora_ingreso}")
