@@ -151,6 +151,7 @@ def registrar_expediente():
     # Generar código único
     codigo = generar_codigo_unico()
 
+    
     # Obtener la fecha actual del registro
     fecha_ingreso = datetime.now().isoformat()
 
