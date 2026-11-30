@@ -164,7 +164,7 @@ def registrar_expediente():
         "categoria": categoria,
         "asunto": asunto,
         "estado": "Pendiente",
-        "fecha_ingreso": fecha_ingreso
+        "fecha_ingreso": fecha_ingreso,
         "hora_ingreso": hora_ingreso
     }
 
