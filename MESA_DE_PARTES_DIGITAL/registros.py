@@ -4,7 +4,6 @@
 from datetime import datetime
 import random
 
-# Importamos la lista de expedientes y la función de almacenamiento
 from datos import expedientes
 from almacenamiento import guardar_expedientes
 
@@ -62,7 +61,6 @@ def generar_codigo_unico():
         seis_digitos = str(random.randint(0, 999999)).zfill(6)
         codigo = f"EXP-{anio}-{seis_digitos}"
 
-        # Verificar que el código no exista
         existe = False
 
         for expediente in expedientes:
@@ -79,13 +77,11 @@ def seleccionar_categoria():
 
     print("\n--- CATEGORÍAS DE SOLICITUDES ---")
 
-    # Mostrar las categorías disponibles
     for numero, categoria in CATEGORIAS.items():
         print(f"{numero}. {categoria['nombre']}")
 
-    # Solicitar y validar la categoría
     while True:
-        opcion = input("\nSeleccione una categoría: ").strip()
+        opcion = input("\nSeleccione una categoría (1-5): ").strip()
 
         if opcion in CATEGORIAS:
             categoria_seleccionada = CATEGORIAS[opcion]
@@ -93,16 +89,13 @@ def seleccionar_categoria():
             tramites = categoria_seleccionada["tramites"]
             break
 
-        else:
-            print("Categoría no válida. Intente nuevamente.")
+        print("Categoría no válida. Intente nuevamente.")
 
-    # Mostrar los trámites sugeridos
     print(f"\n--- TRÁMITES: {nombre_categoria} ---")
 
     for numero, tramite in enumerate(tramites, start=1):
         print(f"{numero}. {tramite}")
 
-    # Solicitar y validar el trámite
     while True:
         opcion_tramite = input("\nSeleccione un trámite: ").strip()
 
@@ -112,7 +105,6 @@ def seleccionar_categoria():
             if 1 <= numero <= len(tramites):
                 asunto = tramites[numero - 1]
 
-                # Permitir una descripción personalizada
                 if asunto == "Otro trámite":
                     asunto = input(
                         "Describa su solicitud: "
@@ -135,28 +127,22 @@ def registrar_expediente():
     nombre = input("Ingrese el nombre del solicitante: ").strip()
     dni = input("Ingrese el DNI: ").strip()
 
-    # Validar que los campos no estén vacíos
     if not nombre or not dni:
         print("Todos los campos son obligatorios.")
         return
 
-    # Validar que el DNI tenga 8 dígitos numéricos
     if not dni.isdigit() or len(dni) != 8:
         print("El DNI debe tener exactamente 8 dígitos.")
         return
 
-    # Seleccionar categoría y trámite
     categoria, asunto = seleccionar_categoria()
 
-    # Generar código único
     codigo = generar_codigo_unico()
 
-    
-    # Obtener la fecha actual del registro
-    fecha_ingreso = datetime.now().strftime("%d/%m/%Y")
-    hora_ingreso = datetime.now().strftime("%H:%M:%S")
-    
-    # Crear el nuevo expediente
+    ahora = datetime.now()
+    fecha_ingreso = ahora.strftime("%d/%m/%Y")
+    hora_ingreso = ahora.strftime("%H:%M:%S")
+
     nuevo_expediente = {
         "codigo": codigo,
         "nombre": nombre,
@@ -168,12 +154,10 @@ def registrar_expediente():
         "hora_ingreso": hora_ingreso
     }
 
-    # Almacenar el expediente
     expedientes.append(nuevo_expediente)
-    guardar_expedientes(expedientes)
-   
 
-    # Mostrar confirmación del registro
+    guardar_expedientes(expedientes)
+
     print("\n¡Expediente registrado correctamente!")
     print(f"Código generado: {codigo}")
     print(f"Categoría: {categoria}")
