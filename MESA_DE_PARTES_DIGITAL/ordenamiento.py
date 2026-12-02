@@ -1,37 +1,33 @@
 
-# MESA DE PARTES DIGITAL
-
 from datetime import datetime
 
 
 def ordenar_expedientes_por_fecha(expedientes):
     """Ordena los expedientes desde el más antiguo hasta el más reciente."""
 
-    # Verificar si existen expedientes
+    # 1. Verificar si existen expedientes
     if not expedientes:
         print("No existen expedientes registrados.")
         return
 
-    # Verificar que los códigos sean únicos
+    # 2. Verificar que los códigos sean únicos
     if not verificar_codigos_unicos(expedientes):
         return
 
-    # Guardar una copia de los registros originales
-    expedientes_originales = [expediente.copy() for expediente in expedientes]
-
-    # Ordenar las fechas correctamente
-    expedientes_ordenados = sorted(
-        expedientes,
-        key=lambda expediente: datetime.strptime(
-            expediente["fecha_ingreso"], "%d/%m/%Y"
+    # 3. Ordenar los expedientes por fecha de ingreso
+    try:
+        expedientes_ordenados = sorted(
+            expedientes,
+            key=lambda expediente: datetime.strptime(
+                expediente["fecha_ingreso"], "%d/%m/%Y"
+            )
         )
-    )
 
-    # Verificar que los registros originales no hayan cambiado
-    if expedientes == expedientes_originales:
-        print("Los registros originales se mantienen sin cambios.")
+    except (ValueError, KeyError, TypeError):
+        print("Error: existe una fecha de ingreso inválida.")
+        return
 
-    # Mostrar los expedientes ordenados
+    # 4. Mostrar los expedientes ordenados
     print("\n--- EXPEDIENTES ORDENADOS POR FECHA ---")
 
     for expediente in expedientes_ordenados:
@@ -42,15 +38,16 @@ def ordenar_expedientes_por_fecha(expedientes):
         print("Asunto:", expediente["asunto"])
         print("Estado:", expediente["estado"])
         print("Fecha de ingreso:", expediente["fecha_ingreso"])
-        print("hora de ingreso:", expediente["hora_ingreso"])
+        print("Hora de ingreso:", expediente["hora_ingreso"])
 
+    # 5. Devolver la lista ordenada
     return expedientes_ordenados
 
 
 def verificar_codigos_unicos(expedientes):
     """Comprueba que no existan códigos repetidos."""
 
-    codigos = []
+    codigos = set()
 
     for expediente in expedientes:
         codigo = expediente["codigo"]
@@ -59,7 +56,7 @@ def verificar_codigos_unicos(expedientes):
             print("Error: existen códigos duplicados.")
             return False
 
-        codigos.append(codigo)
+        codigos.add(codigo)
 
     print("Todos los códigos son únicos.")
     return True
